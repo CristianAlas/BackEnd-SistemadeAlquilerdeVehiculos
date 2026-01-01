@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: car-rental-api
+
+# Configuracion de MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3306/car_rental_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: Acosta74#
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# Configuracion de JPA/Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: update # Cambiar a 'validate' o 'none' en producci�n
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+# Configuraci�n de Jackson
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+    time-zone: America/El_Salvador
+
+# Configuraci�n de JWT
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970  # Cambiar en producci�n
+  expiration: 86400000  # 24 horas en milisegundos
+  refresh-expiration: 604800000  # 7 d�as
+
+# Configuraci�n del servidor
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+    include-exception: false
+
+# Logging
+logging:
+  level:
+    com.carrental: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+

@@ -38,4 +38,10 @@ public interface VehicleMapper {
     @Mapping(target = "category", ignore = true)
     void updateEntityFromRequest(VehicleRequest request, @MappingTarget Vehicle vehicle);
 
+    @AfterMapping
+    default void setImageUrl(@MappingTarget VehicleResponse response, Vehicle vehicle) {
+        if (vehicle.getImageUrls() != null && !vehicle.getImageUrls().isEmpty()) {
+            response.setImageUrl(vehicle.getImageUrls().get(0));
+        }
+    }
 }

@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-27T16:19:37-0600",
+    date = "2026-01-05T02:53:50-0600",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.6 (Eclipse Adoptium)"
 )
 @Component
@@ -42,6 +42,10 @@ public class VehicleMapperImpl implements VehicleMapper {
         vehicleResponse.fuelType( vehicle.getFuelType() );
         vehicleResponse.features( vehicle.getFeatures() );
         vehicleResponse.description( vehicle.getDescription() );
+        List<String> list = vehicle.getImageUrls();
+        if ( list != null ) {
+            vehicleResponse.imageUrls( new ArrayList<String>( list ) );
+        }
         vehicleResponse.imageUrl( vehicle.getImageUrl() );
         vehicleResponse.category( categoryMapper.toResponse( vehicle.getCategory() ) );
 
@@ -84,7 +88,10 @@ public class VehicleMapperImpl implements VehicleMapper {
         vehicle.fuelType( request.getFuelType() );
         vehicle.features( request.getFeatures() );
         vehicle.description( request.getDescription() );
-        vehicle.imageUrl( request.getImageUrl() );
+        List<String> list = request.getImageUrls();
+        if ( list != null ) {
+            vehicle.imageUrls( new ArrayList<String>( list ) );
+        }
 
         return vehicle.build();
     }
@@ -131,8 +138,18 @@ public class VehicleMapperImpl implements VehicleMapper {
         if ( request.getDescription() != null ) {
             vehicle.setDescription( request.getDescription() );
         }
-        if ( request.getImageUrl() != null ) {
-            vehicle.setImageUrl( request.getImageUrl() );
+        if ( vehicle.getImageUrls() != null ) {
+            List<String> list = request.getImageUrls();
+            if ( list != null ) {
+                vehicle.getImageUrls().clear();
+                vehicle.getImageUrls().addAll( list );
+            }
+        }
+        else {
+            List<String> list = request.getImageUrls();
+            if ( list != null ) {
+                vehicle.setImageUrls( new ArrayList<String>( list ) );
+            }
         }
     }
 }

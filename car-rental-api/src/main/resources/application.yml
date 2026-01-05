@@ -9,6 +9,12 @@ spring:
     password: Acosta74#
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+# Configuracion de Cloudinary
+  cloudinary:
+    cloud-name: dtvin1hes
+    api-key: 944543669771488
+    api-secret: 4zuhFCcBEHuDiOTIAMXD78QPdMA
+
 # Configuracion de JPA/Hibernate
   jpa:
     hibernate:

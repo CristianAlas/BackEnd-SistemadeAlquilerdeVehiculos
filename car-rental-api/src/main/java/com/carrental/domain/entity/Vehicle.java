@@ -6,6 +6,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -72,8 +73,29 @@ public class Vehicle {
     @Column(length = 1000)
     private String description;
 
-    @Column(length = 500)
-    private String imageUrl;
+//    @Column(length = 500)
+//    private String imageUrl;
+
+    // Lista de URLs de imágenes
+    @ElementCollection
+    @CollectionTable(name= "vehicle_images", joinColumns = @JoinColumn(name="vehicle_id"))
+    @Column(name = "image_url", length = 500)
+    private List<String> imageUrls = new ArrayList<>();
+
+    // Método helper para obtener la primera imagen (compatibilidad)
+    public String getImageUrl() {
+        return imageUrls != null && !imageUrls.isEmpty() ? imageUrls.get(0) : null;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        if (this.imageUrls == null) {
+            this.imageUrls = new ArrayList<>();
+        }
+        if (imageUrl != null && !imageUrl.isEmpty()) {
+            this.imageUrls.clear();
+            this.imageUrls.add(imageUrl);
+        }
+    }
 
     // Relación con Category
     @ManyToOne(fetch = FetchType.LAZY)

@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Data
 @Builder
@@ -27,7 +28,8 @@ public class VehicleResponse {
     private String fuelType;
     private String features;
     private String description;
-    private String imageUrl;
+    private List<String> imageUrls;
+    private String imageUrl; // Primera imagen (compatibilidad)
     private CategoryResponse category;
     private String fullName;
 }
